@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     ".open-next/**",
     ".wrangler/**",
+    // 계산기 빌드 결과(../calculator 에서 복사)
+    "public/calc/**",
   ]),
 ]);
 

@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "리치 점봉판",
-  description: "리치 마작 점수 계산기",
+  title: "마작 — mj.umjo.me",
+  description: "리치 마작 점봉판, 대기패 계산기, 나니키루",
 };
 
 export const viewport: Viewport = {

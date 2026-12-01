@@ -11,7 +11,16 @@
   "observability": {
     "enabled": true
   },
+  // mj.umjo.me 가 대표 주소. 옛 주소들은 next.config.ts 의 redirects 가 mj.umjo.me 로 넘긴다
   "routes": [
+    {
+      "pattern": "mj.umjo.me",
+      "custom_domain": true
+    },
+    {
+      "pattern": "ma.machete.club",
+      "custom_domain": true
+    },
     {
       "pattern": "play.machete.club",
       "custom_domain": true

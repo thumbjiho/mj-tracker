@@ -44,3 +44,6 @@ cloudflare-env.d.ts
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 계산기 빌드 결과(npm run build:calc 가 만든다)
+/public/calc

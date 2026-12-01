@@ -1,14 +1,29 @@
-# mj-tracker (리치 점봉판)
+# 마작 도구 (mj.umjo.me)
 
-리치 마작 점수 계산/기록 앱. 4인 좌석을 원형(pinwheel) 레이아웃으로 배치하고, 론/쯔모/유국 처리, 리치봉·본장 관리, 점수 그래프를 지원합니다.
+리치 마작 도구 세 가지를 한 곳에 모은 저장소입니다. 디자인은 아직 각자의 것 그대로입니다.
 
-앱 코드는 [`beta/`](beta/) 에 있습니다 (Next.js + React + Tailwind CSS). 자세한 구조는
-[`beta/README.md`](beta/README.md) 참고.
+| 주소 | 도구 | 코드 |
+| --- | --- | --- |
+| https://mj.umjo.me/ | 첫 화면(세 도구로 가는 길) | `beta/app/page.tsx` |
+| https://mj.umjo.me/play | 리치 점봉판: 4인 점수 기록, 리치봉·본장, 점수 그래프 | `beta/` (Next.js + React + Tailwind) |
+| https://mj.umjo.me/calc/ | 대기패 계산기(WASM 엔진) | `calculator/` (Vite + React + TS) |
+| https://mj.umjo.me/calc/#nanikiru | 나니키루(무엇을 버릴까 문제 601개) | `calculator/src/features/nanikiru/` |
 
-- 배포: https://play.machete.club (Cloudflare Workers, OpenNext) — `beta.play.machete.club` 도 같은 배포를 가리킵니다.
-- 로컬 실행: `cd beta && npm install && npm run dev`
-- 배포 명령: `cd beta && npm run deploy`
-- 테스트: `cd beta && npm test` (Vitest, `lib/mahjong/` 순수 로직) / `npm run test:scenarios` (통합 시나리오 114개)
+## 합친 내력 (2026-12-01)
 
-원래 있던 순수 HTML/CSS/JS 단일 파일 버전(알파)은 위 재작성 버전으로 완전히 대체되어
-제거했습니다 — 이전 버전이 필요하면 git 히스토리(`44cc819` 이전 커밋)에서 볼 수 있습니다.
+- `beta/` 는 원래 이 저장소(mj-tracker, play.machete.club)의 점봉판입니다. 주소만 `/` → `/play` 로 옮겼습니다.
+- `calculator/` 는 [mahjong-app](https://github.com/thumbjiho/mahjong-app)(ma.machete.club)을 가져왔습니다. 2026-08 에 로컬에서 나니키루를 탭으로 합치던 커밋 안 된 작업까지 포함합니다. `base` 를 `/calc/` 로 바꾸고 패 그림·문제 데이터 경로를 `BASE_URL` 기준으로 고쳤습니다.
+- 나니키루는 [mahjong-discard](https://github.com/thumbjiho/mahjong-discard)(mj.umjo.me)의 문제 데이터(`calculator/public/nanikiru-problems.json`, 원본과 같음)와 변환 스크립트(`calculator/tools/nanikiru/`)를 가져왔습니다.
+- 옛 주소는 `beta/next.config.ts` 의 redirects 가 영구 이동시킵니다: play.machete.club, beta.play.machete.club → `/play`, ma.machete.club → `/calc/`.
+
+## 실행·배포
+
+```bash
+cd beta && npm install && npm run dev          # 점봉판만 (계산기는 npm run build:calc 뒤 /calc/index.html)
+cd beta && npm run preview                     # 계산기까지 빌드해 Cloudflare 런타임으로 미리 보기 (localhost:8787)
+cd beta && npm run deploy                      # Cloudflare Workers(mj-tracker-beta) 배포
+```
+
+배포는 Cloudflare Workers + OpenNext 하나입니다. `beta/wrangler.jsonc` 의 routes 에 mj.umjo.me(대표), ma.machete.club, play.machete.club, beta.play.machete.club 이 붙습니다. 계산기는 `npm run build:calc` 가 `calculator/` 를 빌드해 `beta/public/calc` 로 복사합니다(git 에는 넣지 않음).
+
+테스트: `cd beta && npm test`(Vitest) / `npm run test:scenarios`(통합 시나리오 114개).
