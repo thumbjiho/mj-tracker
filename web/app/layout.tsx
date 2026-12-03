@@ -4,6 +4,21 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "마작 — mj.umjo.me",
   description: "리치 마작 점봉판, 대기패 계산기, 나니키루",
+  metadataBase: new URL("https://mj.umjo.me"),
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "mj.umjo.me",
+    title: "마작 도구",
+    description: "리치 점봉판, 대기패 계산기, 나니키루를 한 곳에",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "마작 도구" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "마작 도구",
+    description: "리치 점봉판, 대기패 계산기, 나니키루를 한 곳에",
+    images: ["/og.png"],
+  },
 };
 
 export const viewport: Viewport = {
